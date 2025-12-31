@@ -31,3 +31,13 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Sensitive Files ###
+application.properties
+application.yml
+application-*.properties
+application-*.yml
+*.env
+.env
+.env.local
+liquibase.properties
