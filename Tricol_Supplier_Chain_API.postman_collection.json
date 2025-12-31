@@ -1,0 +1,561 @@
+{
+	"info": {
+		"name": "Tricol Supplier Chain API",
+		"description": "Collection for testing Tricol Supplier Chain Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Fournisseurs",
+			"item": [
+				{
+					"name": "Create Fournisseur",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"raisonSociale\": \"Fournisseur Test\",\n  \"adresse\": \"123 Rue Test\",\n  \"ville\": \"Casablanca\",\n  \"personneContact\": \"Ahmed Test\",\n  \"email\": \"test@fournisseur.com\",\n  \"telephone\": \"0612345678\",\n  \"ice\": \"001234567890123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/fournisseurs",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "fournisseurs"]
+						}
+					}
+				},
+				{
+					"name": "Get All Fournisseurs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/fournisseurs",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "fournisseurs"]
+						}
+					}
+				},
+				{
+					"name": "Get Fournisseur By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/fournisseurs/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "fournisseurs", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Fournisseur",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"raisonSociale\": \"Fournisseur Updated\",\n  \"adresse\": \"456 Rue Updated\",\n  \"ville\": \"Rabat\",\n  \"personneContact\": \"Mohamed Updated\",\n  \"email\": \"updated@fournisseur.com\",\n  \"telephone\": \"0698765432\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/fournisseurs/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "fournisseurs", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Fournisseur",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/fournisseurs/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "fournisseurs", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Produits",
+			"item": [
+				{
+					"name": "Create Produit",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reference\": \"PROD001\",\n  \"nom\": \"Tissu Coton\",\n  \"description\": \"Tissu coton de haute qualité\",\n  \"categorie\": \"TISSU\",\n  \"pointCommande\": 100,\n  \"uniteMesure\": \"METRE\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/produits",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "produits"]
+						}
+					}
+				},
+				{
+					"name": "Get All Produits",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/produits",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "produits"]
+						}
+					}
+				},
+				{
+					"name": "Get Produit By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/produits/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "produits", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Produit",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nom\": \"Tissu Coton Premium\",\n  \"description\": \"Tissu coton premium de haute qualité\",\n  \"categorie\": \"TISSU\",\n  \"pointCommande\": 150,\n  \"uniteMesure\": \"METRE\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/produits/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "produits", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Produit",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/produits/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "produits", "1"]
+						}
+					}
+				},
+				{
+					"name": "Search Produits",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/produits/search?reference=PROD&categorie=TISSU",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "produits", "search"],
+							"query": [
+								{
+									"key": "reference",
+									"value": "PROD"
+								},
+								{
+									"key": "categorie",
+									"value": "TISSU"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Commandes Fournisseur",
+			"item": [
+				{
+					"name": "Create Commande",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"numeroCommande\": \"CMD001\",\n  \"dateCommande\": \"2025-01-01T10:00:00\",\n  \"dateLivraisonPrevue\": \"2025-01-15\",\n  \"fournisseurId\": 1,\n  \"lignesCommande\": [\n    {\n      \"produitId\": 1,\n      \"quantite\": 100,\n      \"prixUnitaire\": 50.00\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/commandes-fournisseur",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "commandes-fournisseur"]
+						}
+					}
+				},
+				{
+					"name": "Get All Commandes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/commandes-fournisseur",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "commandes-fournisseur"]
+						}
+					}
+				},
+				{
+					"name": "Get Commande By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/commandes-fournisseur/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "commandes-fournisseur", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Commande",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"dateLivraisonPrevue\": \"2025-01-20\",\n  \"lignesCommande\": [\n    {\n      \"produitId\": 1,\n      \"quantite\": 150,\n      \"prixUnitaire\": 45.00\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/commandes-fournisseur/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "commandes-fournisseur", "1"]
+						}
+					}
+				},
+				{
+					"name": "Valider Reception Commande",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"dateLivraisonEffective\": \"2025-01-15\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/commandes-fournisseur/1/reception",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "commandes-fournisseur", "1", "reception"]
+						}
+					}
+				},
+				{
+					"name": "Delete Commande",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/commandes-fournisseur/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "commandes-fournisseur", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Stock",
+			"item": [
+				{
+					"name": "Get Stock Global",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/stock/global",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "stock", "global"]
+						}
+					}
+				},
+				{
+					"name": "Get Stock By Produit",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/stock/produit/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "stock", "produit", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Valorisation Stock",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/stock/valorisation",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "stock", "valorisation"]
+						}
+					}
+				},
+				{
+					"name": "Get Alertes Stock",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/stock/alertes",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "stock", "alertes"]
+						}
+					}
+				},
+				{
+					"name": "Get Mouvements Stock",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/stock/mouvements?page=0&size=10",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "stock", "mouvements"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "produitId",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "type",
+									"value": "ENTREE",
+									"disabled": true
+								},
+								{
+									"key": "dateDebut",
+									"value": "2025-01-01",
+									"disabled": true
+								},
+								{
+									"key": "dateFin",
+									"value": "2025-12-31",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Lots By Produit",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/stock/lots/produit/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "stock", "lots", "produit", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Bons de Sortie",
+			"item": [
+				{
+					"name": "Create Bon Sortie",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"numeroBon\": \"BS001\",\n  \"dateSortie\": \"2025-01-10\",\n  \"motif\": \"PRODUCTION\",\n  \"atelier\": \"COUPE\",\n  \"lignesBonSortie\": [\n    {\n      \"produitId\": 1,\n      \"quantite\": 50\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/bons-sortie",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "bons-sortie"]
+						}
+					}
+				},
+				{
+					"name": "Get All Bons Sortie",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/bons-sortie",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "bons-sortie"]
+						}
+					}
+				},
+				{
+					"name": "Get Bon Sortie By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/bons-sortie/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "bons-sortie", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Bon Sortie",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"dateSortie\": \"2025-01-12\",\n  \"motif\": \"PRODUCTION\",\n  \"atelier\": \"ASSEMBLAGE\",\n  \"lignesBonSortie\": [\n    {\n      \"produitId\": 1,\n      \"quantite\": 60\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/bons-sortie/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "bons-sortie", "1"]
+						}
+					}
+				},
+				{
+					"name": "Valider Bon Sortie",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/bons-sortie/1/valider",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "bons-sortie", "1", "valider"]
+						}
+					}
+				},
+				{
+					"name": "Delete Bon Sortie",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/bons-sortie/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "v1", "bons-sortie", "1"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
