@@ -9,6 +9,7 @@
     <include file="db/changelog/changes/002-create-bon-sortie.sql"/>
     <include file="db/changelog/changes/003-add-atelier-to-bon-sortie.sql"/>
     <include file="db/changelog/changes/004-add-montant-total-to-bon-sortie.sql"/>
+    <include file="db/changelog/changes/005-security-tables.sql"/>
     <include file="/db/changelog/changes/101-data-initializer.sql"/>
 
 

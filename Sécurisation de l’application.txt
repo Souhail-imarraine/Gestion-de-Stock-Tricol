@@ -1,0 +1,113 @@
+# Sécurisation de l’application de gestion des stocks – Tricol
+
+Suite au développement réussi du module de gestion des approvisionnements et des stocks pour l'entreprise **Tricol**, la direction informatique souhaite maintenant sécuriser l'accès à cette application avant sa mise en production.
+
+L'application gère des **données sensibles** :
+- Informations fournisseurs
+- Prix d'achat
+- Valorisation des stocks
+
+Elle doit être accessible à différents profils d'utilisateurs au sein de l'entreprise.  
+Il est donc impératif de mettre en place un **système d'authentification et d'autorisation robuste**.
+
+---
+
+## 🎯 Objectifs
+
+Implémenter la sécurité de l'application en utilisant **Spring Security** afin de :
+
+- Authentifier les utilisateurs
+- Gérer les autorisations selon les rôles
+- Protéger les endpoints de l’API REST
+- Sécuriser les données sensibles
+
+---
+
+## 👥 Utilisateurs et rôles
+
+L'application dispose de **4 rôles distincts**.  
+Le fichier **Matrice des Permissions** (fourni en pièce jointe) décrit en détail les autorisations associées à chaque rôle.
+
+---
+
+## 🔐 Gestion dynamique des permissions
+
+### Principe de fonctionnement
+
+1. **Inscription (Register)**  
+   Lorsqu'un nouvel utilisateur s'inscrit, **aucun rôle ne lui est attribué par défaut**.  
+   Il ne peut effectuer aucune action dans l'application jusqu'à ce qu'un administrateur lui assigne un rôle.
+
+2. **Attribution de rôle par l’administrateur**  
+   L’administrateur peut assigner un rôle à un utilisateur  
+   (ex : `MAGASINIER`, `CHEF_ATELIER`, etc.).  
+   L’utilisateur hérite alors des **permissions par défaut** associées à ce rôle.
+
+3. **Personnalisation des permissions**  
+   L’administrateur peut modifier les **permissions individuelles** d’un utilisateur à tout moment, indépendamment de son rôle de base.
+
+---
+
+### Exemple concret
+
+L'utilisateur **Amine** possède le rôle `MAGASINIER`.
+
+- Par défaut, selon la matrice des permissions, il peut **créer des bons de sortie**.
+- L’administrateur décide de **lui retirer cette permission spécifique**.
+
+➡️ Amine conserve son rôle `MAGASINIER`, mais :
+- ❌ ne peut plus créer de bons de sortie
+- ✅ peut toujours réceptionner les commandes
+- ✅ peut consulter le stock
+
+---
+
+## ⚙️ Fonctionnalités à implémenter
+
+### 🔑 Sécurité
+- Configuration de **Spring Security** avec authentification **JWT**
+- Implémentation des endpoints d’authentification :
+  - Login
+  - Register
+  - Gestion du refresh token
+
+### 🧩 Modélisation des entités
+- **UserApp** : utilisateur et informations de connexion
+- **RoleApp** : rôles (`ADMIN`, `RESPONSABLE_ACHATS`, `MAGASINIER`, `CHEF_ATELIER`)
+- **Permission** : permissions applicatives
+- **UserPermission** : table de liaison pour la personnalisation des permissions par utilisateur
+
+### 🔒 Protection de l’API
+- Sécurisation des endpoints existants selon la **matrice des permissions**
+
+---
+
+## 📝 Système d’audit
+
+- Traçage des actions sensibles (qui a fait quoi et quand)
+- Enregistrement des modifications de permissions
+- Journalisation des connexions et déconnexions
+
+---
+
+## 🧪 Tests unitaires
+
+- Développement des **tests unitaires** pour le module d’authentification
+
+---
+
+## 🐳 Dockerisation de l’application
+
+- Création du `Dockerfile`
+- Construction de l’image Docker
+- Exécution du conteneur à partir de l’image créée
+- Push de l’image vers **Docker Hub**
+
+---
+
+## 🔄 Intégration Continue – GitHub Actions
+
+Un workflow CI comprenant :
+- Build du projet
+- Docker Build & Push
+- Configuration des **GitHub Secrets**

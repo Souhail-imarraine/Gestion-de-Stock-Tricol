@@ -1,0 +1,698 @@
+{
+	"info": {
+		"name": "Tricol Supplier Chain - Security & Auth",
+		"description": "Collection complète pour tester l'authentification JWT, les permissions et la sécurité RBAC",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{accessToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "accessToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "refreshToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "userId",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. Authentication",
+			"item": [
+				{
+					"name": "Register User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200 || pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('accessToken', jsonData.accessToken);",
+									"    pm.collectionVariables.set('refreshToken', jsonData.refreshToken);",
+									"    pm.collectionVariables.set('userId', jsonData.user.id);",
+									"    pm.environment.set('accessToken', jsonData.accessToken);",
+									"    pm.environment.set('refreshToken', jsonData.refreshToken);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"testuser\",\n  \"email\": \"testuser@example.com\",\n  \"password\": \"Password123!\",\n  \"firstName\": \"Test\",\n  \"lastName\": \"User\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/register",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "auth", "register"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('accessToken', jsonData.accessToken);",
+									"    pm.collectionVariables.set('refreshToken', jsonData.refreshToken);",
+									"    pm.collectionVariables.set('userId', jsonData.user.id);",
+									"    pm.environment.set('accessToken', jsonData.accessToken);",
+									"    pm.environment.set('refreshToken', jsonData.refreshToken);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/login",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "auth", "login"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh Token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('accessToken', jsonData.accessToken);",
+									"    pm.collectionVariables.set('refreshToken', jsonData.refreshToken);",
+									"    pm.environment.set('accessToken', jsonData.accessToken);",
+									"    pm.environment.set('refreshToken', jsonData.refreshToken);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/refresh-token",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "auth", "refresh-token"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/auth/logout",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "auth", "logout"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. User Management (ADMIN)",
+			"item": [
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/users",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "users"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User By ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/users/{{userId}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "users", "{{userId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3. Permission Management (ADMIN)",
+			"item": [
+				{
+					"name": "Assign Role to User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 2,\n  \"roleName\": \"RESPONSABLE_ACHATS\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/permissions/assign-role",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "permissions", "assign-role"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Grant Permission to User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 2,\n  \"permissionName\": \"FOURNISSEUR_CREATE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/permissions/grant",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "permissions", "grant"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Revoke Permission from User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 2,\n  \"permissionName\": \"FOURNISSEUR_DELETE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/permissions/revoke",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "permissions", "revoke"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove Custom Permission",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": 2,\n  \"permissionName\": \"FOURNISSEUR_CREATE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/permissions/remove-custom",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "permissions", "remove-custom"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "4. Fournisseurs (RESPONSABLE_ACHATS)",
+			"item": [
+				{
+					"name": "Create Fournisseur",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nom\": \"Fournisseur Test\",\n  \"contact\": \"contact@fournisseur.com\",\n  \"adresse\": \"123 Rue Test\",\n  \"telephone\": \"0612345678\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/fournisseurs",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "fournisseurs"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Fournisseurs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/fournisseurs",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "fournisseurs"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Fournisseur",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nom\": \"Fournisseur Updated\",\n  \"contact\": \"updated@fournisseur.com\",\n  \"adresse\": \"456 Rue Updated\",\n  \"telephone\": \"0698765432\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/fournisseurs/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "fournisseurs", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Fournisseur",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/fournisseurs/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "fournisseurs", "1"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "5. Produits (RESPONSABLE_ACHATS)",
+			"item": [
+				{
+					"name": "Create Produit",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nom\": \"Produit Test\",\n  \"description\": \"Description du produit\",\n  \"unite\": \"KG\",\n  \"prixUnitaire\": 25.50,\n  \"seuilAlerte\": 10\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/produits",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "produits"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Produits",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/produits",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "produits"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "6. Commandes (RESPONSABLE_ACHATS)",
+			"item": [
+				{
+					"name": "Create Commande",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fournisseurId\": 1,\n  \"dateLivraisonPrevue\": \"2026-02-01\",\n  \"lignes\": [\n    {\n      \"produitId\": 1,\n      \"quantite\": 100,\n      \"prixUnitaire\": 25.50\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/commandes",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "commandes"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Commandes",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/commandes",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "commandes"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Valider Commande",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/commandes/1/valider",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "commandes", "1", "valider"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "7. Stock (MAGASINIER)",
+			"item": [
+				{
+					"name": "Get Stock Status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/stock",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "stock"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Stock By Produit",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/stock/produit/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "stock", "produit", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Low Stock Alerts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/stock/alertes",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "stock", "alertes"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "8. Bon Sortie (CHEF_ATELIER)",
+			"item": [
+				{
+					"name": "Create Bon Sortie",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"atelier\": \"COUPE\",\n  \"ligneBonSorties\": [\n    {\n      \"produitId\": 1,\n      \"quantite\": 50\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/bonSorties",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "bonSorties"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Bon Sorties",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/bonSorties",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "bonSorties"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "9. Test Unauthorized Access",
+			"item": [
+				{
+					"name": "Access Without Token (401)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/fournisseurs",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "fournisseurs"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Access Without Permission (403)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/fournisseurs/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "v1", "fournisseurs", "1"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

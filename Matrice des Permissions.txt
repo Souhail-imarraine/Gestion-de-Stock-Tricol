@@ -1,0 +1,83 @@
+# Matrice des Permissions  
+**Application Tricol – Gestion des Approvisionnements**
+
+---
+
+## 🧑‍💼 Rôles
+
+- **ADMIN**
+- **RESPONSABLE ACHATS**
+- **MAGASINIER**
+- **CHEF ATELIER**
+
+---
+
+## 📦 Fournisseurs
+
+| Fonctionnalité | ADMIN | RESP. ACHATS | MAGASINIER | CHEF ATELIER |
+|--------------|:----:|:------------:|:----------:|:------------:|
+| Créer / Modifier / Supprimer | ✓ | ✓ | ✗ | ✗ |
+| Consulter | ✓ | ✓ | ✓ | ✗ |
+
+---
+
+## 🛒 Produits
+
+| Fonctionnalité | ADMIN | RESP. ACHATS | MAGASINIER | CHEF ATELIER |
+|--------------|:----:|:------------:|:----------:|:------------:|
+| Créer / Modifier / Supprimer | ✓ | ✓ | ✗ | ✗ |
+| Consulter | ✓ | ✓ | ✓ | ✓ |
+| Configurer seuils d'alerte | ✓ | ✓ | ✗ | ✗ |
+
+---
+
+## 📑 Commandes Fournisseurs
+
+| Fonctionnalité | ADMIN | RESP. ACHATS | MAGASINIER | CHEF ATELIER |
+|--------------|:----:|:------------:|:----------:|:------------:|
+| Créer / Modifier | ✓ | ✓ | ✗ | ✗ |
+| Valider | ✓ | ✓ | ✗ | ✗ |
+| Annuler | ✓ | ✓ | ✗ | ✗ |
+| Réceptionner | ✓ | ✗ | ✓ | ✗ |
+| Consulter | ✓ | ✓ | ✓ | ✗ |
+
+---
+
+## 📊 Stock & Lots
+
+| Fonctionnalité | ADMIN | RESP. ACHATS | MAGASINIER | CHEF ATELIER |
+|--------------|:----:|:------------:|:----------:|:------------:|
+| Consulter stock / lots | ✓ | ✓ | ✓ | ✓ |
+| Voir valorisation FIFO | ✓ | ✓ | ✓ | ✗ |
+| Consulter historique des mouvements | ✓ | ✓ | ✓ | ✓ |
+
+---
+
+## 📤 Bons de Sortie
+
+| Fonctionnalité | ADMIN | RESP. ACHATS | MAGASINIER | CHEF ATELIER |
+|--------------|:----:|:------------:|:----------:|:------------:|
+| Créer (brouillon) | ✓ | ✗ | ✓ | ✓ |
+| Valider | ✓ | ✗ | ✓ | ✗ |
+| Annuler | ✓ | ✗ | ✓ | ✗ |
+| Consulter | ✓ | ✓ | ✓ | ✓ |
+
+---
+
+## ⚙️ Administration
+
+| Fonctionnalité | ADMIN | RESP. ACHATS | MAGASINIER | CHEF ATELIER |
+|--------------|:----:|:------------:|:----------:|:------------:|
+| Gérer utilisateurs | ✓ | ✗ | ✗ | ✗ |
+| Voir logs d’audit | ✓ | ✗ | ✗ | ✗ |
+
+---
+
+## 📝 Légende
+
+- **✓** : Autorisé  
+- **✗** : Non autorisé  
+
+---
+
+**TRICOL – Vêtements Professionnels**

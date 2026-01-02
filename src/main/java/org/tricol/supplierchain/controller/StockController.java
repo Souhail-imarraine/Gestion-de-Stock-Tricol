@@ -9,6 +9,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.tricol.supplierchain.dto.request.MouvementStockSearchCriteria;
 import org.tricol.supplierchain.dto.response.AlerteStockResponseDTO;
@@ -33,11 +34,13 @@ public class StockController {
 
 
     @GetMapping
+    @PreAuthorize("hasAuthority('STOCK_READ')")
     public ResponseEntity<StockGlobalResponseDTO> getStockGlobal() {
         return ResponseEntity.ok(stockService.getStockGlobal());
     }
 
     @GetMapping("/produit/{id}")
+    @PreAuthorize("hasAuthority('STOCK_READ')")
     public ResponseEntity<StockProduitResponseDTO> getStockByProduit(
             @PathVariable Long id
     ){
@@ -45,21 +48,25 @@ public class StockController {
     }
 
     @GetMapping("/mouvements")
+    @PreAuthorize("hasAuthority('STOCK_HISTORIQUE')")
     public ResponseEntity<List<MouvementStockResponseDTO>> getMouvementsHistorique(){
         return ResponseEntity.ok(stockService.getHistoriqueMouvements());
     }
 
     @GetMapping("/mouvements/produit/{id}")
+    @PreAuthorize("hasAuthority('STOCK_HISTORIQUE')")
     public ResponseEntity<List<MouvementStockResponseDTO>> getMouvementsByProduit(@PathVariable Long id){
         return ResponseEntity.ok(stockService.getMouvementsByProduit(id));
     }
 
     @GetMapping("/valorisation")
+    @PreAuthorize("hasAuthority('STOCK_VALORISATION_FIFO')")
     public ResponseEntity<BigDecimal> getValorisationTotale(){
         return ResponseEntity.ok(stockService.getValorisationTotale());
     }
 
     @GetMapping("/mouvements/search")
+    @PreAuthorize("hasAuthority('STOCK_HISTORIQUE')")
     public ResponseEntity<Page<MouvementStockResponseDTO>> searchMouvements(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateDebut,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin,

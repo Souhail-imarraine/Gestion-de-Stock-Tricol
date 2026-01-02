@@ -1,9 +1,13 @@
 package org.tricol.supplierchain.controller;
 
-
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.JwtException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -13,10 +17,49 @@ import org.tricol.supplierchain.exception.ResourceNotFoundException;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.NoSuchElementException;
 
 @RestControllerAdvice
 public class GlobalHandler {
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<HashMap<String, String>> handleBadCredentials(BadCredentialsException ex) {
+        HashMap<String, String> errors = new HashMap<>();
+        errors.put("error", "Nom d'utilisateur ou mot de passe incorrect");
+        errors.put("status", "401");
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errors);
+    }
+
+    @ExceptionHandler(UsernameNotFoundException.class)
+    public ResponseEntity<HashMap<String, String>> handleUsernameNotFound(UsernameNotFoundException ex) {
+        HashMap<String, String> errors = new HashMap<>();
+        errors.put("error", "Nom d'utilisateur ou mot de passe incorrect");
+        errors.put("status", "401");
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errors);
+    }
+
+    @ExceptionHandler({ExpiredJwtException.class, JwtException.class})
+    public ResponseEntity<HashMap<String, String>> handleJwtException(Exception ex) {
+        HashMap<String, String> errors = new HashMap<>();
+        errors.put("error", "Token invalide ou expiré");
+        errors.put("status", "401");
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errors);
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<HashMap<String, String>> handleAccessDenied(AccessDeniedException ex) {
+        HashMap<String, String> errors = new HashMap<>();
+        errors.put("error", "Access Denied");
+        errors.put("status", "403");
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(errors);
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<HashMap<String, String>> handleIllegalArgument(IllegalArgumentException ex) {
+        HashMap<String, String> errors = new HashMap<>();
+        errors.put("error", ex.getMessage());
+        errors.put("status", "409");
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(errors);
+    }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<HashMap<String, String>> handleValidationErrors(MethodArgumentNotValidException ex) {
