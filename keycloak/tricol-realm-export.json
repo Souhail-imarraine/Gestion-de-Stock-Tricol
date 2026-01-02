@@ -1,0 +1,138 @@
+{
+  "id": "tricol",
+  "realm": "tricol",
+  "displayName": "Tricol Supplier Chain",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMIN",
+        "description": "Administrateur système - Accès complet"
+      },
+      {
+        "name": "RESPONSABLE_ACHATS",
+        "description": "Responsable des achats - Gestion fournisseurs, produits, commandes"
+      },
+      {
+        "name": "MAGASINIER",
+        "description": "Magasinier - Réception commandes, gestion stock, bons de sortie"
+      },
+      {
+        "name": "CHEF_ATELIER",
+        "description": "Chef d'atelier - Consultation et demandes de sortie"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "tricol-supplier-chain",
+      "name": "Tricol Supplier Chain Application",
+      "description": "Application de gestion de la chaîne d'approvisionnement",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "tricol-secret-key-2026",
+      "redirectUris": [
+        "http://localhost:8089/*",
+        "http://localhost:3000/*",
+        "http://localhost:4200/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8089",
+        "http://localhost:3000",
+        "http://localhost:4200"
+      ],
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "access.token.lifespan": "3600",
+        "oauth2.device.authorization.grant.enabled": "false"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Admin",
+      "lastName": "Tricol",
+      "email": "admin@tricol.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["ADMIN"]
+    },
+    {
+      "username": "responsable",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Ahmed",
+      "lastName": "Responsable",
+      "email": "responsable@tricol.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "resp123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["RESPONSABLE_ACHATS"]
+    },
+    {
+      "username": "magasinier",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Mohamed",
+      "lastName": "Magasinier",
+      "email": "magasinier@tricol.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "mag123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["MAGASINIER"]
+    },
+    {
+      "username": "chef",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Karim",
+      "lastName": "Chef",
+      "email": "chef@tricol.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "chef123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["CHEF_ATELIER"]
+    }
+  ],
+  "defaultDefaultClientScopes": [
+    "web-origins",
+    "roles",
+    "profile",
+    "email"
+  ],
+  "accessTokenLifespan": 3600,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000
+}
+

@@ -25,6 +25,7 @@ public class AdminController {
     private final UserService userService;
 
     @GetMapping("/users")
+    @PreAuthorize("hasAuthority('USER_MANAGE')")
     public ResponseEntity<List<UserResponseDTO>> getAllUsers() {
         return ResponseEntity.ok(userService.getAllUsers());
     }

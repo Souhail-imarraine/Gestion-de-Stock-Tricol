@@ -1,0 +1,886 @@
+{
+  "info": {
+    "name": "Tricol Supplier Chain - Keycloak OAuth Tests",
+    "description": "Collection Postman pour tester l'authentification OAuth2 avec Keycloak",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "keycloak_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "app_url",
+      "value": "http://localhost:8089",
+      "type": "string"
+    },
+    {
+      "key": "realm",
+      "value": "tricol",
+      "type": "string"
+    },
+    {
+      "key": "client_id",
+      "value": "tricol-supplier-chain",
+      "type": "string"
+    },
+    {
+      "key": "client_secret",
+      "value": "REMPLACEZ_PAR_VOTRE_CLIENT_SECRET",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refresh_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. AUTHENTIFICATION KEYCLOAK",
+      "item": [
+        {
+          "name": "1.1 Login Admin - Obtenir Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('access_token', jsonData.access_token);",
+                  "    pm.collectionVariables.set('refresh_token', jsonData.refresh_token);",
+                  "    ",
+                  "    pm.test('Token obtenu avec succès', function() {",
+                  "        pm.expect(jsonData.access_token).to.be.a('string');",
+                  "    });",
+                  "    ",
+                  "    pm.test('Token type est Bearer', function() {",
+                  "        pm.expect(jsonData.token_type).to.eql('Bearer');",
+                  "    });",
+                  "    ",
+                  "    console.log('Access Token:', jsonData.access_token.substring(0, 50) + '...');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{client_secret}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "admin",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "admin123",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/token",
+              "host": ["{{keycloak_url}}"],
+              "path": ["realms", "{{realm}}", "protocol", "openid-connect", "token"]
+            },
+            "description": "Obtenir un token d'accès pour l'utilisateur admin"
+          }
+        },
+        {
+          "name": "1.2 Login Responsable Achats",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('access_token', jsonData.access_token);",
+                  "    pm.test('Token Responsable Achats obtenu', function() {",
+                  "        pm.expect(jsonData.access_token).to.be.a('string');",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{client_secret}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "responsable",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "resp123",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/token",
+              "host": ["{{keycloak_url}}"],
+              "path": ["realms", "{{realm}}", "protocol", "openid-connect", "token"]
+            }
+          }
+        },
+        {
+          "name": "1.3 Login Magasinier",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('access_token', jsonData.access_token);",
+                  "    pm.test('Token Magasinier obtenu', function() {",
+                  "        pm.expect(jsonData.access_token).to.be.a('string');",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{client_secret}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "magasinier",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "mag123",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/token",
+              "host": ["{{keycloak_url}}"],
+              "path": ["realms", "{{realm}}", "protocol", "openid-connect", "token"]
+            }
+          }
+        },
+        {
+          "name": "1.4 Login Chef Atelier",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('access_token', jsonData.access_token);",
+                  "    pm.test('Token Chef Atelier obtenu', function() {",
+                  "        pm.expect(jsonData.access_token).to.be.a('string');",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{client_secret}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "chef",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "chef123",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/token",
+              "host": ["{{keycloak_url}}"],
+              "path": ["realms", "{{realm}}", "protocol", "openid-connect", "token"]
+            }
+          }
+        },
+        {
+          "name": "1.5 Refresh Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set('access_token', jsonData.access_token);",
+                  "    pm.collectionVariables.set('refresh_token', jsonData.refresh_token);",
+                  "    pm.test('Token rafraîchi avec succès', function() {",
+                  "        pm.expect(jsonData.access_token).to.be.a('string');",
+                  "    });",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "refresh_token",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{client_secret}}",
+                  "type": "text"
+                },
+                {
+                  "key": "refresh_token",
+                  "value": "{{refresh_token}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/token",
+              "host": ["{{keycloak_url}}"],
+              "path": ["realms", "{{realm}}", "protocol", "openid-connect", "token"]
+            }
+          }
+        },
+        {
+          "name": "1.6 Logout - Révoquer Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{client_secret}}",
+                  "type": "text"
+                },
+                {
+                  "key": "refresh_token",
+                  "value": "{{refresh_token}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/logout",
+              "host": ["{{keycloak_url}}"],
+              "path": ["realms", "{{realm}}", "protocol", "openid-connect", "logout"]
+            }
+          }
+        },
+        {
+          "name": "1.7 Introspect Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{client_secret}}",
+                  "type": "text"
+                },
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/token/introspect",
+              "host": ["{{keycloak_url}}"],
+              "path": ["realms", "{{realm}}", "protocol", "openid-connect", "token", "introspect"]
+            },
+            "description": "Vérifier les informations du token (rôles, expiration, etc.)"
+          }
+        },
+        {
+          "name": "1.8 UserInfo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{keycloak_url}}/realms/{{realm}}/protocol/openid-connect/userinfo",
+              "host": ["{{keycloak_url}}"],
+              "path": ["realms", "{{realm}}", "protocol", "openid-connect", "userinfo"]
+            },
+            "description": "Obtenir les informations de l'utilisateur connecté"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. API PRODUITS",
+      "item": [
+        {
+          "name": "2.1 Liste des Produits",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{app_url}}/api/v1/produits",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "produits"]
+            }
+          }
+        },
+        {
+          "name": "2.2 Créer un Produit (ADMIN/RESP_ACHATS)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"reference\": \"PROD-TEST-001\",\n    \"nom\": \"Produit Test\",\n    \"description\": \"Description du produit test\",\n    \"prixUnitaire\": 150.00,\n    \"seuilMinimum\": 10,\n    \"categorieId\": 1,\n    \"fournisseurId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{app_url}}/api/v1/produits",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "produits"]
+            }
+          }
+        },
+        {
+          "name": "2.3 Détail d'un Produit",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{app_url}}/api/v1/produits/1",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "produits", "1"]
+            }
+          }
+        },
+        {
+          "name": "2.4 Modifier un Produit",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"reference\": \"PROD-TEST-001\",\n    \"nom\": \"Produit Test Modifié\",\n    \"description\": \"Description modifiée\",\n    \"prixUnitaire\": 175.00,\n    \"seuilMinimum\": 15,\n    \"categorieId\": 1,\n    \"fournisseurId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{app_url}}/api/v1/produits/1",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "produits", "1"]
+            }
+          }
+        },
+        {
+          "name": "2.5 Supprimer un Produit",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{app_url}}/api/v1/produits/1",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "produits", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. API FOURNISSEURS",
+      "item": [
+        {
+          "name": "3.1 Liste des Fournisseurs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{app_url}}/api/v1/fournisseurs",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "fournisseurs"]
+            }
+          }
+        },
+        {
+          "name": "3.2 Créer un Fournisseur",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nom\": \"Fournisseur Test\",\n    \"adresse\": \"123 Rue Test, Casablanca\",\n    \"telephone\": \"+212 600000000\",\n    \"email\": \"contact@fournisseur-test.com\"\n}"
+            },
+            "url": {
+              "raw": "{{app_url}}/api/v1/fournisseurs",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "fournisseurs"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. API COMMANDES",
+      "item": [
+        {
+          "name": "4.1 Liste des Commandes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{app_url}}/api/v1/commandes",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "commandes"]
+            }
+          }
+        },
+        {
+          "name": "4.2 Créer une Commande",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"fournisseurId\": 1,\n    \"dateCommande\": \"2026-01-02\",\n    \"lignes\": [\n        {\n            \"produitId\": 1,\n            \"quantite\": 100,\n            \"prixUnitaire\": 50.00\n        }\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{app_url}}/api/v1/commandes",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "commandes"]
+            }
+          }
+        },
+        {
+          "name": "4.3 Valider une Commande",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{app_url}}/api/v1/commandes/1/valider",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "commandes", "1", "valider"]
+            }
+          }
+        },
+        {
+          "name": "4.4 Réceptionner une Commande (MAGASINIER)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{app_url}}/api/v1/commandes/1/receptionner",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "commandes", "1", "receptionner"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. API STOCK",
+      "item": [
+        {
+          "name": "5.1 État du Stock",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{app_url}}/api/v1/stock",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "stock"]
+            }
+          }
+        },
+        {
+          "name": "5.2 Valorisation FIFO",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{app_url}}/api/v1/stock/valorisation",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "stock", "valorisation"]
+            }
+          }
+        },
+        {
+          "name": "5.3 Historique Mouvements",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{app_url}}/api/v1/stock/historique",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "stock", "historique"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. API BONS DE SORTIE",
+      "item": [
+        {
+          "name": "6.1 Liste des Bons de Sortie",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{app_url}}/api/v1/bons-sortie",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "bons-sortie"]
+            }
+          }
+        },
+        {
+          "name": "6.2 Créer Bon de Sortie (MAGASINIER)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"atelierId\": 1,\n    \"dateSortie\": \"2026-01-02\",\n    \"lignes\": [\n        {\n            \"produitId\": 1,\n            \"quantite\": 10\n        }\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{app_url}}/api/v1/bons-sortie",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "bons-sortie"]
+            }
+          }
+        },
+        {
+          "name": "6.3 Valider Bon de Sortie",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{app_url}}/api/v1/bons-sortie/1/valider",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "bons-sortie", "1", "valider"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. TESTS DE PERMISSIONS",
+      "item": [
+        {
+          "name": "7.1 Test Sans Token (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Doit retourner 401 Unauthorized', function() {",
+                  "    pm.expect(pm.response.code).to.eql(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{app_url}}/api/v1/produits",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "produits"]
+            },
+            "description": "Test sans token - doit retourner 401"
+          }
+        },
+        {
+          "name": "7.2 Test Token Invalide (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Doit retourner 401 Unauthorized', function() {",
+                  "    pm.expect(pm.response.code).to.eql(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid_token_here"
+              }
+            ],
+            "url": {
+              "raw": "{{app_url}}/api/v1/produits",
+              "host": ["{{app_url}}"],
+              "path": ["api", "v1", "produits"]
+            },
+            "description": "Test avec token invalide - doit retourner 401"
+          }
+        }
+      ]
+    }
+  ]
+}
+

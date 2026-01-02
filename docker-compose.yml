@@ -1,26 +1,82 @@
-version: '3.8'
 services:
+  # Application Spring Boot
   app:
     build: .
+    container_name: tricol-app
     ports:
-      - "8080:8080"
+      - "8089:8089"
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/team_tricol_supplier_chain?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/team_tricol_supplier_chain?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
       - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=rootpassword
-      - JWT_SECRET=VotreCleSecreteTresLongueEtSecuriseeMinimum256BitsBase64EncodedPourProduction
+      - SPRING_DATASOURCE_PASSWORD=root
+      - SERVER_PORT=8089
+      - JWT_SECRET=VG9wU2VjcmV0S2V5Rm9yVHJpY29sU3VwcGxpZXJDaGFpbkFwcGxpY2F0aW9uMjAyNlNlY3VyaXR5
+      # Changer à true pour activer OAuth2/Keycloak
+      - APP_SECURITY_OAUTH2_ENABLED=true
+      - KEYCLOAK_REALM=tricol
+      - KEYCLOAK_AUTH_SERVER_URL=http://keycloak:8080
+      - KEYCLOAK_RESOURCE=tricol-supplier-chain
     depends_on:
-      - db
-  
-  db:
+      mysql:
+        condition: service_healthy
+    networks:
+      - tricol-network
+    restart: unless-stopped
+
+  # Base de données MySQL pour l'application
+  mysql:
     image: mysql:8.0
+    container_name: tricol-mysql
     environment:
-      - MYSQL_ROOT_PASSWORD=rootpassword
-      - MYSQL_DATABASE=team_tricol_supplier_chain
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: team_tricol_supplier_chain
     ports:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+    networks:
+      - tricol-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # phpMyAdmin - Interface web pour MySQL
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: tricol-phpmyadmin
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "8081:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - tricol-network
+    restart: unless-stopped
+
+  # Keycloak - Serveur d'authentification OAuth2/OpenID Connect
+  keycloak:
+    image: quay.io/keycloak/keycloak:23.0
+    container_name: tricol-keycloak
+    command: start-dev
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8080:8080"
+    networks:
+      - tricol-network
+    restart: unless-stopped
+
+networks:
+  tricol-network:
+    driver: bridge
 
 volumes:
   mysql_data:
