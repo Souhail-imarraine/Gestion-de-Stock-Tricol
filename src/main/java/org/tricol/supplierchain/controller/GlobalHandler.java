@@ -29,13 +29,6 @@ public class GlobalHandler {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errors);
     }
 
-    @ExceptionHandler(UsernameNotFoundException.class)
-    public ResponseEntity<HashMap<String, String>> handleUsernameNotFound(UsernameNotFoundException ex) {
-        HashMap<String, String> errors = new HashMap<>();
-        errors.put("error", "Nom d'utilisateur ou mot de passe incorrect");
-        errors.put("status", "401");
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(errors);
-    }
 
     @ExceptionHandler({ExpiredJwtException.class, JwtException.class})
     public ResponseEntity<HashMap<String, String>> handleJwtException(Exception ex) {

@@ -86,13 +86,11 @@ public class UserApp implements UserDetails {
         if (role != null) {
             authorities.add(new SimpleGrantedAuthority("ROLE_" + role.getName().name()));
 
-            // Ajouter les permissions du rôle
             role.getPermissions().forEach(permission ->
                     authorities.add(new SimpleGrantedAuthority(permission.getName().name()))
             );
         }
 
-        // Gérer les permissions personnalisées
         for (UserPermission up : customPermissions) {
             SimpleGrantedAuthority authority = new SimpleGrantedAuthority(up.getPermission().getName().name());
             if (up.isGranted()) {
