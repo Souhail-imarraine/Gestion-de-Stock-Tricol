@@ -1,0 +1,295 @@
+{
+  "info": {
+    "name": "Tricol Supplier Chain API",
+    "description": "API tests for Tricol Supplier Chain application with OAuth2/Keycloak authentication",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8089"
+    },
+    {
+      "key": "keycloak_url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "access_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Get Keycloak Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "password"
+                },
+                {
+                  "key": "client_id",
+                  "value": "tricol-supplier-chain"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "tricol-secret-key-2026"
+                },
+                {
+                  "key": "username",
+                  "value": "admin"
+                },
+                {
+                  "key": "password",
+                  "value": "admin"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{keycloak_url}}/realms/tricol/protocol/openid-connect/token",
+              "host": ["{{keycloak_url}}"],
+              "path": ["realms", "tricol", "protocol", "openid-connect", "token"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.collectionVariables.set('access_token', response.access_token);",
+                  "    console.log('Token saved:', response.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Test\",\n  \"prenom\": \"User\",\n  \"email\": \"test@example.com\",\n  \"motDePasse\": \"password123\",\n  \"role\": \"MAGASINIER\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"motDePasse\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Produits",
+      "item": [
+        {
+          "name": "Get All Produits",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/produits",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "produits"]
+            }
+          }
+        },
+        {
+          "name": "Create Produit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Produit Test\",\n  \"description\": \"Description du produit test\",\n  \"prix\": 99.99,\n  \"quantiteStock\": 100,\n  \"seuilMinimum\": 10,\n  \"categorieId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/produits",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "produits"]
+            }
+          }
+        },
+        {
+          "name": "Get Produit by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/produits/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "produits", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fournisseurs",
+      "item": [
+        {
+          "name": "Get All Fournisseurs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/fournisseurs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "fournisseurs"]
+            }
+          }
+        },
+        {
+          "name": "Create Fournisseur",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Fournisseur Test\",\n  \"email\": \"fournisseur@test.com\",\n  \"telephone\": \"+212600000000\",\n  \"adresse\": \"123 Rue Test, Casablanca\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/fournisseurs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "fournisseurs"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Commandes",
+      "item": [
+        {
+          "name": "Get All Commandes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/commandes",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "commandes"]
+            }
+          }
+        },
+        {
+          "name": "Create Commande",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fournisseurId\": 1,\n  \"dateLivraisonPrevue\": \"2026-02-01\",\n  \"lignesCommande\": [\n    {\n      \"produitId\": 1,\n      \"quantite\": 50,\n      \"prixUnitaire\": 99.99\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/commandes",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "commandes"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stock",
+      "item": [
+        {
+          "name": "Get Stock Status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/stock/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "stock", "status"]
+            }
+          }
+        },
+        {
+          "name": "Create Bon Sortie",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lignesBonSortie\": [\n    {\n      \"produitId\": 1,\n      \"quantite\": 5\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/stock/bon-sortie",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "stock", "bon-sortie"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
