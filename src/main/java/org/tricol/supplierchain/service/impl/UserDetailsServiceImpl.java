@@ -22,7 +22,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         if (user.getRole() == null) {
             throw new UsernameNotFoundException("Votre compte n'a pas encore été activé. Veuillez contacter un administrateur.");
         }
-        
+
         return user;
     }
 }
